@@ -176,7 +176,7 @@ section>p{max-width:104ch}.hg{margin:16px 0}#obi{margin:0 0 16px;min-height:0;pa
 <div><h3>Feste Namen nicht ändern</h3><p>«Countdown-Slides», Folien, die mit «PPT zeigen» beginnen, und die Einblender behalten ihren Namen. Daran hängt die Automatik.</p></div></div>
 <h3>Das bleibt, wie es war</h3><ul class="gleich"><li>Beim zweitletzten Wort weiterschalten</li><li>Bandprobe nutzen, um die Lieder zu kontrollieren</li><li>Pfeiltasten und Klick auf die Folie</li><li>Abschnitte im Ablauf</li><li>Streamdeck für Beamer-Quelle, Einblender und Nachrichten auf dem StageDisplay</li><li>Folien der Predigt auf dem PPT-Laptop</li></ul></section>
 
-<section data-t="Simulator"><h2>Probier es aus</h2><p>Ein nachgebautes Freeshow mit Streamdeck und den vier Bildschirmen. Du kannst nichts kaputt machen.</p>
+<section data-t="Simulator"><h2>Probier es aus</h2><p>Ein nachgebautes Freeshow mit Streamdeck. Dazu siehst du, was auf Beamer, Livestream und StageDisplay läuft und wie das Licht im Saal wirkt. Du kannst nichts kaputt machen.</p>
 <div class="scen two2" id="scen"></div><p class="sm mut">Am besten geht es am Computer oder auf einem Tablet im Querformat.</p></section>
 
 <section data-t="Selbsttest"><h2>Selbsttest</h2><p>Fünf Fragen. Du kannst jede so oft beantworten, wie du willst.</p><div id="quiz"></div></section>
@@ -334,7 +334,7 @@ const HG=[
 let hg=0,hz=false,ht1=0;
 function hgShow(i){hg=i;hz=false;const x=HG[i];[...$('#hgt').children].forEach((b,k)=>b.classList.toggle('on',k===i));
  $('#hgb').innerHTML=`<h3>Bisher <span class="cnt">${x.b.length} Handgriffe</span></h3><ol>${x.b.map(t=>'<li>'+t+'</li>').join('')}</ol>`;
- $('#hgn').innerHTML=`<h3>Neu <span class="cnt g">1 Klick</span></h3><div class="hgr"><button class="slb" aria-label="${x.f[2]} anklicken"><canvas width="418" height="234"></canvas><span>${SH[x.f[0]].slides[x.f[1]].g}</span></button><div><p><b>${x.f[2]}</b></p><p class="mut sm">Klick auf die Folie und schau auf die vier Bildschirme.</p></div></div><ul class="auto"><li class="kopf">Das passiert von selbst</li>${x.s.map(t=>'<li>'+t+'</li>').join('')}</ul><button class="btn o s">Nochmals von vorn</button>`;
+ $('#hgn').innerHTML=`<h3>Neu <span class="cnt g">1 Klick</span></h3><div class="hgr"><button class="slb" aria-label="${x.f[2]} anklicken"><canvas width="418" height="234"></canvas><span>${SH[x.f[0]].slides[x.f[1]].g}</span></button><div><p><b>${x.f[2]}</b></p><p class="mut sm">Klick auf die Folie und schau, was sich auf Beamer, Livestream, StageDisplay und beim Licht ändert.</p></div></div><ul class="auto"><li class="kopf">Das passiert von selbst</li>${x.s.map(t=>'<li>'+t+'</li>').join('')}</ul><button class="btn o s">Nochmals von vorn</button>`;
  const b=$('#hgn .slb');b.onclick=()=>{hz=true;ht1=performance.now();$('#hgn').classList.add('los');b.classList.add('on');if(innerWidth<=1000&&$('#tlm').getBoundingClientRect().top<60)scrollTo({top:scrollY+$('#tlm').getBoundingClientRect().top-90,behavior:'smooth'})};$('#hgn').classList.remove('los');$('#hgn .btn').onclick=()=>hgShow(hg);hgThumb()}
 function hgThumb(){const x=HG[hg],c=$('#hgn canvas');if(c)thumb(c,x.f[0],x.f[1])}
 HG.forEach((x,i)=>{const b=el('button','',x.n);b.onclick=()=>hgShow(i);$('#hgt').append(b)});
