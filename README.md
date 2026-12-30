@@ -1,1 +1,3 @@
-# bildtechnik-training
+# Bildtechnik-Training
+
+Interaktive Schulungskapitel zu Freeshow.
