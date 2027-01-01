@@ -264,7 +264,7 @@ function pStage(c,m){if(m.stage==='Info-slides'){info(c,m.now);return}if(m.stage
 function tri(c,img,s,d){const[x0,y0,x1,y1,x2,y2]=d,[u0,v0,u1,v1,u2,v2]=s,k=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0);c.save();c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.lineTo(x2,y2);c.closePath();c.clip();
  const a=((x1-x0)*(v2-v0)-(x2-x0)*(v1-v0))/k,b=((y1-y0)*(v2-v0)-(y2-y0)*(v1-v0))/k,C=((x2-x0)*(u1-u0)-(x1-x0)*(u2-u0))/k,D=((y2-y0)*(u1-u0)-(y1-y0)*(u2-u0))/k;c.transform(a,b,C,D,x0-a*u0-C*v0,y0-b*u0-D*v0);c.drawImage(img,0,0);c.restore()}
 function quad(c,img,q){q=q.map(n=>n*W/960);const[a,b,e,f,g,h,i,j]=q,G=.6;tri(c,img,[0,0,W,0,W,H],[a-G,b-G,e+G,f-G,g+G,h+G]);tri(c,img,[0,0,W,H,0,H],[a-G,b-G,g+G,h+G,i-G,j+G])}
-/* Weisslicht der Bühne: zwei Strahlen von vorne oben und ein Lichtfleck (Skizze Christian 30.12.) */
+/* Weisslicht der Bühne: zwei Strahlen von vorne oben und ein Lichtfleck */
 const WL={band:{c:[254,262,124,35],q:[[56,22],[537,32]]},redner:{c:[410,250,112,32],q:[[107,48],[551,54]]}},WC={};
 function weiss(k){if(WC[k])return WC[k];const o=WC[k]=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d'),{c:[x,y,rx,ry],q}=WL[k],N=14;c.globalCompositeOperation='lighter';
  for(const[qx,qy]of q)for(let i=1;i<=N;i++){const r=rx*.92*i/N,s=3+5*i/N,g=c.createLinearGradient(qx,qy,x,y);g.addColorStop(0,'rgba(255,240,214,.034)');g.addColorStop(1,'rgba(255,240,214,.012)');c.fillStyle=g;c.beginPath();c.moveTo(qx-s,qy);c.lineTo(qx+s,qy);c.lineTo(x+r,y);c.ellipse(x,y,r,ry*i/N,0,0,Math.PI);c.closePath();c.fill()}
